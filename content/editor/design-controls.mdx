@@ -6,6 +6,20 @@ title: Design Controls
 
 The Design tab in the right sidebar provides breakpoint-aware styling controls. All properties apply to the selected element and can vary by viewport size.
 
+## Where a Value Comes From
+
+Hover a setting's label to see what the property does and where its current value comes from. The tooltip lists every class that sets the property, in the order they override each other, and highlights the one that wins. Each row names its source:
+
+- **Element** — Set directly on this layer
+- **Layer style** — From a [layer style](#layer-styles) applied to the layer
+- **Element style** — Changes made to a layer style on this layer only, marked **Customized** and grouped under the style
+- **Text style** — From a [Rich Text text style](/docs/editor/rich-text#text-styles), such as the H1 or paragraph style, when you've selected a block inside a Rich Text element
+- **Parent** — Inherited from a parent element, for text properties like color and font
+
+Values from wider breakpoints and from the active state (such as hover) appear in the order they apply. Click a layer style or parent name to open that style or select that parent. Color variables show by name with a swatch, and when you're editing a component the tooltip names the component and variant. A setting with no value reads **Not set, uses the default value.**
+
+This answers "why does this control show a value?" when it comes from a style, a breakpoint, a state, or a parent.
+
 ## Layout
 
 The Layout panel is available on every element, including headings and images. **Type** sets how the layer displays:

@@ -128,7 +128,7 @@ Fonts are injected into the canvas iframe as a combination of `<style>` and `<li
 
 ### On Published Pages
 
-Published pages include font CSS directly in the HTML. Google Fonts render through `<link>` tags in the page head. Custom fonts render through inline `@font-face` rules. Only published fonts appear on the live site — draft fonts that have not been published are not included.
+Published pages load Google Fonts through `<link>` tags in the page head, and custom fonts through `@font-face` rules. Small font styles are inlined in the HTML. On Ycode Cloud, a site's Google Fonts styles larger than 8 KB are served as one cached stylesheet instead, so visitors download them once per site rather than with every page. Only published fonts appear on the live site — draft fonts that have not been published are not included.
 
 When the page's first hero heading uses a Google Font, Ycode also preloads that family's upright latin `.woff2` (matching the heading's weight) so the text paints without waiting on a late font request. Headings inside `header`, `nav`, or `footer` are skipped. Built-in stacks and custom uploaded fonts are unchanged. The same preload is included in [static exports](/docs/integrations/apps/static-export).
 

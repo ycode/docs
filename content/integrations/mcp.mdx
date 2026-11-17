@@ -184,7 +184,7 @@ Fields resolve from the enclosing Collection List or the dynamic page (`source`)
 
 Variants have full CRUD: `list_component_variants`, `create_component_variant` (optionally cloning an existing variant), `update_component_variant`, and `delete_component_variant`. `update_component_layers` accepts an optional `variant_id` so edits target a specific variant without clobbering the others.
 
-`list_components` reports how many instances each component has and on which pages. `replace_component_instances` swaps every instance of one component for another across the site. `get_component` accepts `variant_id`, `depth`, and `fields` filters for a compact read of large components.
+`list_components` reports how many instances each component has, on which pages, and which [folder](/docs/editor/components#organizing-components-in-folders) it's in. `create_component` and `update_component` accept `folder` to file a component; `folder: null` moves it back to **Components**. `replace_component_instances` swaps every instance of one component for another across the site. `get_component` accepts `variant_id`, `depth`, and `fields` filters for a compact read of large components.
 
 ### Animations and Interactions
 
