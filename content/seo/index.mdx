@@ -50,7 +50,7 @@ Ycode automatically generates:
 - **sitemap.xml** — Lists all published pages for search engines
 - **robots.txt** — Instructs crawlers which paths to index or exclude
 
-These files update when you publish or unpublish pages. Configure the sitemap in project settings under **SEO** → **Sitemap**: `No sitemap`, `Ycode generated`, or `Custom XML`.
+The sitemap updates when you publish or unpublish pages. Configure it in project settings under **SEO** → **Sitemap**: `No sitemap`, `Ycode generated`, or `Custom XML`.
 
 On Ycode Cloud, a crawler that is challenged can skip the check with a [crawler access token](/docs/deployment/security-headers#crawler-access).
 
@@ -59,6 +59,22 @@ A `Ycode generated` sitemap lists each localized URL as its own `<url>` entry, w
 Paginated collection lists are crawlable: previous/next buttons are real links, each page gets a self-referencing canonical, and stray query parameters canonicalize back to page 1. See [Crawlable Pagination](/docs/cms/filtering#crawlable-pagination).
 
 To tell security researchers where to report vulnerabilities, publish a `security.txt` from [Settings → Security](/docs/deployment/security-headers#vulnerability-reporting).
+
+## robots.txt, llms.txt, and ard.json
+
+Under **Settings → General → SEO**, you can write the contents of three files that crawlers and AI agents read. Changes go live as soon as you save.
+
+| File | Served at | When empty |
+|------|-----------|------------|
+| **robots.txt** | `/robots.txt` | Ycode's default: allow everything except `/ycode/` |
+| **llms.txt** | `/llms.txt` | Not served (404) |
+| **ard.json** | `/.well-known/ard.json` | Not served (404) |
+
+- **robots.txt** — Your contents replace the default file. When the sitemap is on and your file has no `Sitemap:` line, Ycode adds one. See [robotstxt.org](https://www.robotstxt.org/)
+- **llms.txt** — A plain-text summary of your site for language models. See [llmstxt.org](https://llmstxt.org/)
+- **ard.json** — An [Agentic Resource Discovery](https://agenticresourcediscovery.org/) manifest that tells AI agents where to find your APIs and MCP servers. It must be a JSON object with an `entries` array; invalid JSON is rejected when you save. The file is served as `application/json` and can be fetched from any origin
+
+The [MCP server](/docs/integrations/mcp) can set these files too, under the setting keys `robots_txt`, `llms_txt`, and `ard_json`. `ard_json` accepts a JSON string or an object and is validated the same way.
 
 ## hreflang for Multilingual Sites
 

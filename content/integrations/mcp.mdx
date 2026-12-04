@@ -184,7 +184,7 @@ Fields resolve from the enclosing Collection List or the dynamic page (`source`)
 
 Variants have full CRUD: `list_component_variants`, `create_component_variant` (optionally cloning an existing variant), `update_component_variant`, and `delete_component_variant`. `update_component_layers` accepts an optional `variant_id` so edits target a specific variant without clobbering the others.
 
-`list_components` reports how many instances each component has, on which pages, and which [folder](/docs/editor/components#organizing-components-in-folders) it's in. `create_component` and `update_component` accept `folder` to file a component; `folder: null` moves it back to **Components**. `replace_component_instances` swaps every instance of one component for another across the site. `get_component` accepts `variant_id`, `depth`, and `fields` filters for a compact read of large components.
+`list_components` reports how many instances each component has, on which pages, and which [folder](/docs/editor/components#organizing-components-in-folders) it's in. `create_component` and `update_component` accept `folder` to file a component; `folder: null` moves it back to **Components**. `rename_component_folder` renames a folder and moves every component in it; renaming to an existing folder merges the two, and `to: null` removes the folder. `reorder_component_folders` takes folder names in display order (`Components` for the default folder); folders you leave out keep their order after the listed ones. Folder changes show up live in an open builder and never affect the published site. `replace_component_instances` swaps every instance of one component for another across the site. `get_component` accepts `variant_id`, `depth`, and `fields` filters for a compact read of large components.
 
 ### Animations and Interactions
 
@@ -200,7 +200,7 @@ A dedicated **Animation Presets Reference** resource documents every preset, tri
 
 ### Site Settings
 
-Read and update project settings (site name, description, custom CSS, and more). Manage URL redirects with `list_redirects`, `add_redirect`, `update_redirect`, and `delete_redirect` — including regex patterns and `301` / `302` types.
+Read and update project settings (site name, description, custom CSS, [robots.txt, llms.txt, ard.json](/docs/seo#robotstxt-llmstxt-and-ardjson), and more). Manage URL redirects with `list_redirects`, `add_redirect`, `update_redirect`, and `delete_redirect` — including regex patterns and `301` / `302` types.
 
 ### Forms
 
