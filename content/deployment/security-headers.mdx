@@ -6,7 +6,7 @@ import { Callout } from 'nextra/components'
 
 # Security Settings
 
-**Settings → Security** groups three sections, each with its own **Save changes** button: **Security headers**, **Form spam protection**, and **Vulnerability reporting**.
+**Settings → Security** has **Security headers**, **Form spam protection**, and **Vulnerability reporting**. Each of those has its own **Save changes** button. Ycode Cloud also has **[Crawler access](#crawler-access)**.
 
 ## Security Headers
 
@@ -71,3 +71,34 @@ Publish a `security.txt` file so researchers who find a vulnerability on your si
 3. Replace the placeholder `Contact` and `Policy` URLs with your own, then save
 
 The template fills in `Contact`, `Expires`, `Preferred-Languages`, and `Policy` fields in the [RFC 9116](https://www.rfc-editor.org/rfc/rfc9116) format, with `Expires` set just under a year out. Ycode never refreshes `Expires` automatically: keep it less than a year ahead and update it whenever you review the contacts, as a stale file is worse than none. Learn more at [securitytxt.org](https://securitytxt.org).
+
+## Crawler Access
+
+<Callout type="info" title="Ycode Cloud">
+Crawler access is part of Ycode Cloud. Self-hosted sites do not have this section.
+</Callout>
+
+Published Cloud sites challenge automated visitors. Each site can have one access token so a tool you trust can skip that check: an SEO crawler, an uptime monitor, a script, or an AI agent.
+
+The token works only on that site's domains. A request that sends the wrong token is refused. A request that sends no token still goes through the challenge.
+
+### Generating a Token
+
+1. In the editor, go to **Settings** → **Security**
+2. Under **Crawler access**, click **Generate token**
+3. Copy the token from the dialog. It is shown only this once
+
+**Regenerate token** replaces the current token, and tools still using the old one stop getting through. **Revoke token** removes it. Either change can take up to a minute to apply.
+
+### Sending the Token
+
+Send the token as an HTTP header on every request. When the tool cannot set headers, add the marker to the end of its user agent.
+
+| Method | Value |
+|--------|-------|
+| **HTTP header** | `x-ycode-access: <token>` |
+| **User agent** | `YcodeAccess/<token>` added to the end of the user agent |
+
+<Callout type="info" title="Tools that cannot set a header">
+Some clients, including Claude's built-in page fetch, cannot set a request header or the user agent. Use a crawler or script that can send the `x-ycode-access` header.
+</Callout>

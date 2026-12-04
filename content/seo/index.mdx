@@ -52,6 +52,8 @@ Ycode automatically generates:
 
 These files update when you publish or unpublish pages. Configure the sitemap in project settings under **SEO** → **Sitemap**: `No sitemap`, `Ycode generated`, or `Custom XML`.
 
+On Ycode Cloud, a crawler that is challenged can skip the check with a [crawler access token](/docs/deployment/security-headers#crawler-access).
+
 A `Ycode generated` sitemap lists each localized URL as its own `<url>` entry, with that locale's URL as `<loc>` and the full reciprocal `hreflang` set (including `x-default` as a child link, not a duplicate `<loc>`). Single-locale sites emit one entry per page with no alternates. Preview, error, and `noindex` pages are excluded. Dynamic CMS pages produce one entry per locale per collection item.
 
 Paginated collection lists are crawlable: previous/next buttons are real links, each page gets a self-referencing canonical, and stray query parameters canonicalize back to page 1. See [Crawlable Pagination](/docs/cms/filtering#crawlable-pagination).
