@@ -41,7 +41,7 @@ Opening **Publish** shows a breakdown of everything pending. **Pages** and **Com
 
 ## Cache Revalidation
 
-When you publish, Ycode invalidates only the routes whose content actually changed. A text tweak on a single page purges that page; editing a component or layer style purges every page that uses it; editing a CMS item purges the matching dynamic page plus any collection-list pages that include it. Invalidated routes are then warmed in the background, so the first visitor lands on a cached response instead of a cold render.
+When you publish, Ycode invalidates only the routes whose content actually changed. A text tweak on a single page purges that page; editing a component or layer style purges every page that uses it; editing a CMS item purges the matching dynamic page plus any collection-list pages that include it. Invalidated routes are then warmed in the background, so the first visitor lands on a cached response instead of a cold render. Warming is paced at about two pages per second so a large publish doesn't overload your database; on a site with many changed pages it can take a minute or two to finish, and a page that hasn't been warmed yet renders on its first visit.
 
 Some changes still trigger a full purge because they can affect every page on the site:
 
