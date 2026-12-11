@@ -40,7 +40,8 @@ What an editor can still do:
 
 - Double-click any text on the canvas to edit it inline
 - Replace image content (swap the asset bound to a layer)
-- Open any CMS collection and edit, add, or remove **items** — collection schema (fields, sorting, settings) stays read-only
+- Open any CMS collection and edit, add, or remove **items**, and change its sort order — collection schema (fields, settings) stays read-only
+- Upload assets and create, rename, or delete asset folders
 - Open and edit translations for the locales already configured
 - Publish
 
@@ -75,14 +76,16 @@ The change takes effect on the user's next request. Their session refreshes from
 
 From **Settings → Users**, open the user's row and click **Remove**. The account is deleted and any active sessions are revoked.
 
-The **Owner** account cannot be removed by an admin — only the owner can step down by transferring ownership to another account first (set another user to **Owner**, then remove the original owner from the new owner account).
+The **Owner** account cannot be removed, and its role cannot be changed. The owner role is not assignable from the Users settings.
 
 ## Permission Reference
 
 | Capability | Owner | Admin | Designer | Editor |
 |------------|:-----:|:-----:|:--------:|:------:|
+| Reset project | ✓ | — | — | — |
 | Manage users and roles | ✓ | ✓ | — | — |
 | Project settings, integrations, backups, locales | ✓ | ✓ | — | — |
+| Static export settings and exports | ✓ | ✓ | — | — |
 | Change the Supabase connection (self-hosted setup wizard) | ✓ | ✓ | — | — |
 | Add / delete / reorder pages | ✓ | ✓ | ✓ | — |
 | Add / delete / reorder layers | ✓ | ✓ | ✓ | — |

@@ -23,7 +23,9 @@ Set these in your `.env` file for local development, or in your Vercel project u
 | `SUPABASE_URL` | No | Supabase API gateway URL. Required for self-hosted Supabase (e.g. `https://supabase.my-company.com`). Leave empty for Supabase Cloud. |
 | `NEXT_PUBLIC_SITE_URL` | No | Base URL for sitemap and robots.txt (e.g. `https://yoursite.com`). |
 | `PAGE_AUTH_SECRET` | No | Secret for page auth cookies. Generate a random string if you use page-level auth. |
-| `REVALIDATE_SECRET` | No | Secret for cache revalidation. Used when triggering on-demand revalidation. |
+| `REVALIDATE_SECRET` | No | Secret for cache revalidation. Required to call `/ycode/api/revalidate`; requests are rejected while it is unset. |
+| `CRON_SECRET` | No | Secret for scheduled jobs. Required for the [Airtable](/docs/integrations/apps/airtable#webhook-renewal) webhook renewal cron; Vercel sends it automatically once set. |
+| `ALLOW_PRIVATE_WEBHOOK_URLS` | No | Set to `true` to let [webhooks](/docs/integrations/webhooks#target-urls) call private or LAN addresses (e.g. `http://n8n:5678` on the same Docker network). |
 | `NEXT_PUBLIC_TEMPLATE_API_URL` | No | URL for the template marketplace API. Leave unset to use the default. |
 | `NEXT_PUBLIC_MCP_SERVER_URL` | No | Public URL that [MCP](/docs/integrations/mcp) clients should use (e.g. `https://yoursite.com/ycode/mcp`). Set it when the project is served from several hostnames or behind a reverse proxy. |
 

@@ -51,11 +51,13 @@ Pick where exported files should be written:
 
 ### Configure target-specific options
 
-**Local filesystem** — set the output directory (e.g. `./out`).
+**Local filesystem** — set the output directory (e.g. `./out`). It must be a relative folder inside `./out` (such as `./out` or `./out/site`); absolute paths and paths outside `./out` are rejected.
 
 **Amazon S3** — provide the bucket name, region, access key, and secret. Optionally set a key prefix.
 
 **GitHub** — provide a fine-grained personal access token, the repository (`owner/repo`), the branch, and an optional commit message template.
+
+Once saved, the S3 secret and GitHub token are never sent back to the browser. Their fields show **Saved**; leave them empty to keep the stored value or enter a new one to replace it. Static export settings are available to owners and admins.
 
 ### Export
 

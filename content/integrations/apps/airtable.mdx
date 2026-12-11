@@ -90,6 +90,8 @@ Auto-sync requires your site to be accessible over HTTPS. The webhook URL must b
 
 Airtable webhooks expire periodically. Ycode includes a daily cron job that automatically renews webhooks before they expire. For Vercel deployments, this cron is configured in `vercel.json` and runs automatically. For other hosting providers, set up a daily call to `/api/cron/airtable-webhooks`.
 
+The cron requires a [`CRON_SECRET`](/docs/getting-started/configuration#environment-variables) environment variable. On Vercel, set it in the project and Vercel sends it with every cron call. Other schedulers must send it as `Authorization: Bearer <CRON_SECRET>`. Without it, the renewal is rejected and webhooks stop once they expire.
+
 To disable auto-sync, click **Disable auto-sync** on the connection. This deregisters the webhook with Airtable.
 
 ## Managing Connections

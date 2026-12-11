@@ -15,6 +15,12 @@ Send event data to external URLs when actions occur in your Ycode project. Webho
 5. Select event types and optional filters
 6. Optionally configure a signing secret for HMAC verification
 
+### Target URLs
+
+Webhook URLs must use `http` or `https` and point to a public address. Private, loopback and LAN addresses (`localhost`, `192.168.x.x`, Docker service names such as `http://n8n:5678`) are rejected when saving and on delivery, including after redirects.
+
+On a self-hosted install that posts to a service on its own network, set [`ALLOW_PRIVATE_WEBHOOK_URLS=true`](/docs/getting-started/configuration#environment-variables) to allow those addresses.
+
 ## Event Types
 
 | Event | Description |
